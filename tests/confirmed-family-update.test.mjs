@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync('app/generated/public-window-v2.json','utf8'));
-test('confirmed invitation and Friday priorities preserve optional home practice', () => {
+test('confirmed invitation and current priorities preserve optional home practice', () => {
   assert.equal(manifest.classroomWelcome.spaces.status,'invited');
   assert.match(manifest.classroomWelcome.spaces.message,/invitations have been sent/);
   assert.match(manifest.classroomWelcome.spaces.message,/junk or spam/);
