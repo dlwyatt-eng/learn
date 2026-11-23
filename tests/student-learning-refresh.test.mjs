@@ -19,7 +19,7 @@ function render(route, date='2026-11-13') {
 }
 test('student launchpad distinguishes unfinished work, sharing and optional choices',()=>{
  const html=render('students');
- for(const text of ['Start here.','Make it yours.','Pick up where you stopped','Show your thinking','Try something optional','An unfinished class activity is not automatically homework','These links are not new assignments','Inquiry Fieldnotes does not autosave','print, save as PDF or copy your notes'])assert.ok(html.includes(text),text);
+ for(const text of ['Start here.','Make it yours.','Pick up where you stopped','Show your thinking','Try something optional','Finish only the small piece identified for you','These links are not new assignments','Inquiry Fieldnotes does not autosave','print, save as PDF or copy your notes'])assert.ok(html.includes(text),text);
  assert.match(html,/subject=English\+Language\+Arts&amp;mode=student/);
  assert.match(html,/href="#\/students\?anchor=sharing-check"/);
  assert.match(html,/id="sharing-check"/);

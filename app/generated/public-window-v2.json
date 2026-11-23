@@ -1,7 +1,7 @@
 {
   "schemaVersion": "classroom-os-public-window/v2",
-  "contentVersion": "2026-11-16-family-practice",
-  "sourceUpdatedAt": "2026-11-15",
+  "contentVersion": "2026-11-23-family-practice",
+  "sourceUpdatedAt": "2026-11-22",
   "window": {
     "id": "september-opening",
     "effectiveFrom": "2026-09-08",
@@ -1313,7 +1313,7 @@
     },
     {
       "title": "Homework",
-      "lead": "Separate daily homework is not routinely assigned.",
+      "lead": "Check the planner for class work to finish, or choose an optional practice activity.",
       "items": [
         "If homework is regularly causing distress, conflict, sleep loss, or taking far longer than expected, stop and contact the teacher."
       ]
@@ -1342,7 +1342,7 @@
     "email": "mailto:wyatt_daryl@surreyschools.ca"
   },
   "classroomWelcome": {
-    "updatedOn": "November 15, 2026",
+    "updatedOn": "November 22, 2026",
     "classLabel": "Division 8",
     "location": "Room 112 · Annex · Walnut Road Elementary",
     "title": "Welcome to our Division 8 community",
@@ -1350,8 +1350,8 @@
     "recapTitle": "What we’re working on",
     "recap": "Our learning includes Nevermoor, mathematical explanations, creative projects and thoughtful reflection. We will check where everyone stopped and continue from there.",
     "nextTitle": "Coming up",
-    "next": "November 16–20: finish first-term work and SpacesEDU postings, continue Nevermoor and begin fractions when ready.",
-    "later": "Our next priorities are finishing first-term work and SpacesEDU postings, making more time for Nevermoor and beginning fractions as the class is ready. A two-country inquiry can begin if students are ready; November 20 offers a children’s-rights connection. Documentary viewing and reflections are being considered for later learning, not assigned for home.",
+    "next": "Week of November 23: finish fractions and other class work, prepare Bloxels presentations and begin or continue the two-country inquiry.",
+    "later": "Follow the instructions for work your teacher has already identified. The optional home-practice menu offers fractions, reading and fairness choices without a hand-in deadline.",
     "reminders": [
       {
         "title": "Volunteer and driver registration · each school year",
@@ -1425,7 +1425,7 @@
       {
         "title": "Rights and real access · classroom activity",
         "url": "https://dlwyatt-eng.github.io/teacher-hub/activities/rights-evidence-bridge.html",
-        "description": "The short fictional source-card activity supporting our inquiry. A classroom resource, not extra homework."
+        "description": "The short fictional source-card activity supporting our classroom inquiry."
       }
     ],
     "hotLunchNotice": "Check current school or PAC notices for hot-lunch dates and ordering instructions.",
@@ -1681,16 +1681,16 @@
     "note": "These are our usual weekly routines. Check the Shape of the Day and your teacher’s instructions for changes."
   },
   "learningUpdates": {
-    "updatedOn": "November 15, 2026",
+    "updatedOn": "November 22, 2026",
     "title": "Finishing first-term work and looking ahead",
-    "summary": "For November 16–20, prioritise finishing first-term work and SpacesEDU postings, continue Nevermoor and begin fractions as the class is ready. Children’s rights offer one connection to our broader inquiry. These plans will follow class progress.",
+    "summary": "This week, the plan is to finish fractions and other first-term work and SpacesEDU postings, prepare Bloxels presentations and begin or continue the two-country inquiry.",
     "note": "Planned next steps, not a record of completed lessons.",
     "subjects": [
       {
         "subject": "Mathematics",
-        "status": "Planned next steps",
+        "status": "Class focus",
         "focus": "Mixed numbers and improper fractions",
-        "detail": "Fractions are planned for the week of November 16, depending on class progress. We plan to use equal-part models to show that a mixed number and an improper fraction can name the same amount, revisiting earlier maths where needed."
+        "detail": "Use equal-part models to show that mixed numbers and improper fractions can name the same amount. At school, finish the fractions work your teacher has identified."
       },
       {
         "subject": "Language Arts",
@@ -1718,9 +1718,9 @@
       },
       {
         "subject": "Social Studies",
-        "status": "Planned next steps",
+        "status": "Getting started",
         "focus": "Two countries, shared questions",
-        "detail": "Begin our two-country inquiry when students are ready after their first-term work. We will compare how choices in different places shape people’s lives and our shared world, exploring government, migration, resources, cooperation and rights. We will check sources and consider different perspectives. November 20 offers a children’s-rights connection, not a submission deadline."
+        "detail": "Begin or continue our two-country inquiry as you are ready. Compare how choices in different places shape people’s lives and our shared world, exploring government, migration, resources, cooperation and rights. Check sources and consider different perspectives."
       },
       {
         "subject": "Arts Education",
@@ -1732,7 +1732,7 @@
         "subject": "ADST",
         "status": "Ongoing",
         "focus": "Original-story games in Bloxels",
-        "detail": "We’re turning original stories into Bloxels games, connecting storytelling with design and creative choices."
+        "detail": "We’re turning original stories into Bloxels games. Students are preparing to share their games and explain their design choices."
       },
       {
         "subject": "Science",
@@ -1749,18 +1749,18 @@
     ]
   },
   "homePractice": {
-    "updatedOn": "November 15, 2026",
-    "policy": "Separate daily homework is not routinely assigned. This is optional practice for families who want a regular routine. Choose what is useful; there is no expectation to complete the whole menu or submit optional practice.",
-    "unfinished": "Check your planner and the instructions Mr. Wyatt has given you. Finish only the small piece identified for you, using the support agreed at school. An unfinished class activity is not automatically homework. If you were absent or are unsure, ask where to begin.",
+    "updatedOn": "November 22, 2026",
+    "policy": "There is no daily homework assignment. Choose a short optional activity that suits your family.",
+    "unfinished": "Use your planner or the instructions Mr. Wyatt gave you. Finish only the small piece identified for you. That might be part of your fractions work or a specific SpacesEDU post. If nothing was identified for home, there is nothing to catch up on from this menu.",
     "routine": "Read or listen for 10–15 minutes, then choose one short activity. Families wanting a longer routine can add a second choice, keeping the total around 30–40 minutes including reading, or less when needed. Spread choices across evenings or select a few for the weekend; do not save up a catch-up pile.",
     "stopRule": "Stop if the work is confusing, upsetting or taking much longer than expected. Let Mr. Wyatt know which part was difficult. Rest, play, family time and activities outside school matter too.",
     "access": "Use paper, drawings, spoken explanations or a language that helps you think. Every menu activity can be done without an online account. No purchase, AI tool or routine portfolio upload is required.",
     "week": {
-      "id": "2026-11-16",
-      "label": "Read, revisit familiar maths and explore fairness",
-      "from": "2026-11-16",
-      "through": "2026-11-22",
-      "connection": "These optional choices revisit reading, factor trees and fair participation in games. At school, the priority remains finishing first-term work and SpacesEDU postings, with more Nevermoor and a planned start to fractions as the class is ready. November 20 offers a children’s-rights connection. Choose what helps, not the whole menu. These are not new assignments, and there is no routine upload or hand-in deadline.",
+      "id": "2026-11-23",
+      "label": "Show a fraction, read for a clue or make a game fairer",
+      "from": "2026-11-23",
+      "through": "2026-11-29",
+      "connection": "This week’s optional choices connect to fractions, reading and fairness. At school, the plan is to finish fractions and other class work, prepare Bloxels presentations and begin or continue the two-country inquiry. Choose what helps, not the whole menu.",
       "activities": [
         {
           "id": "math",
@@ -1926,11 +1926,26 @@
           ],
           "check": "Can you find the item you need? Choose one small next step; do not share private family information.",
           "extension": ""
+        },
+        {
+          "id": "fractions",
+          "subject": "Math",
+          "title": "Show the same fraction two ways",
+          "time": "10 minutes",
+          "context": "Optional practice · mixed numbers and improper fractions",
+          "example": "Draw two equal-size rectangles and split each into quarters. Shade all of the first and three quarters of the second. Seven quarter-pieces show 7/4, or 1 3/4.",
+          "steps": [
+            "Draw equal-size wholes. Show 5/3 using thirds. Write the same amount as a mixed number.",
+            "Draw equal-size wholes to show 2 1/4. Count the quarter-pieces and write an improper fraction.",
+            "Explain why the number of pieces per whole stays the same when you change how you write the fraction."
+          ],
+          "check": "5/3 = 1 2/3. 2 1/4 = 9/4. Each third or quarter must be the same size as the other pieces of its kind.",
+          "extension": "Place 5/3 on a number line between 1 and 2. Start by marking the thirds."
         }
       ],
       "featuredIds": [
         "reading",
-        "math",
+        "fractions",
         "fairness"
       ]
     },
@@ -2002,8 +2017,8 @@
         "title": "Fraction explorer",
         "subject": "Math · optional visual exploration",
         "href": "https://dlwyatt-eng.github.io/teacher-hub/?subject=Mathematics&experience=fraction-ratio-remix&mode=student",
-        "description": "An optional connection to our planned mixed-number and improper-fraction learning. Explore equal parts and whole amounts when you are ready. There is no required activity or submission; ask at school if the idea is unfamiliar.",
-        "offline": "Draw equal-sized wholes on paper, divide each into the same number of equal parts, and explain what the parts represent. Familiar factor-tree practice above is also available."
+        "description": "Explore equal parts and whole amounts with mixed numbers and improper fractions. There is no required activity or submission.",
+        "offline": "Draw equal-size wholes, split each into the same number of equal parts and explain what the parts represent. You can use the fraction choice above without a screen."
       },
       {
         "title": "Matific",
@@ -2408,7 +2423,7 @@
           "What small next step would you like to try?"
         ],
         "groupAndIndividualEvidence": "Conversations, games, class work and observation help Mr. Wyatt get to know each student. Private Discovery originals stay private. The How I Learn Best page is never copied for display.",
-        "homework": "No routine homework is assigned for these opening activities. Please check the planner and return the device-use form when it comes home.",
+        "homework": "Please check the planner and return the device-use form when it comes home.",
         "label": "FOR FAMILIES",
         "milestones": [
           {
@@ -2631,7 +2646,7 @@
             "shortLabel": "B.C. provincial election"
           }
         ],
-        "homework": "No special supplies, candidate research, or routine homework are expected.",
+        "homework": "No special supplies or candidate research are expected.",
         "supportAtHome": [
           "Ask which Surrey decision the class sorted and who actually has authority.",
           "Ask what made one source more useful or limited than another.",
@@ -2826,7 +2841,7 @@
             "shortLabel": "B.C. public election"
           }
         ],
-        "homework": "No routine homework or family political discussion is expected.",
+        "homework": "Family political discussion is optional.",
         "supportAtHome": [
           "Ask what part of a campaign statement was checkable and which source helped.",
           "Ask whether the promise could be completed by one winner or required other people, money, approvals, or time.",
@@ -2975,7 +2990,7 @@
             "shortLabel": "Practise and vote"
           }
         ],
-        "homework": "No routine homework is assigned for this reflection.",
+        "homework": "Your child can choose what to share about this reflection.",
         "supportAtHome": [
           "Ask which issue students compared and what their sources showed.",
           "Discuss why each person makes their own choice privately."
@@ -3168,7 +3183,7 @@
             "shortLabel": "Keep participating"
           }
         ],
-        "homework": "No routine homework is assigned for this reflection.",
+        "homework": "Your child can choose what to share about this reflection.",
         "supportAtHome": [
           "Ask what one result showed and what it could not explain.",
           "Ask which people, votes, budgets, approvals, or time one promise would need next.",
@@ -3301,7 +3316,7 @@
         "whatStudentsDo": "Explore an issue together, learn about two countries and test ideas for making things better.",
         "quickReference": {
           "atSchool": "Group exploration of two countries and ideas for a better world.",
-          "home": "No routine homework or new upload is required.",
+          "home": "Ask your child what they are exploring and what they would like to find out next.",
           "assessment": "Each child explains their thinking and what they are discovering.",
           "spaces": "Family invitations have been sent. Look for your SpacesEDU invitation email, including in junk or spam. Contact Mr. Wyatt if you cannot find it."
         },
@@ -3331,7 +3346,7 @@
             "shortLabel": "Finish work first"
           }
         ],
-        "homework": "No new routine homework or fixed inquiry deadline.",
+        "homework": "Follow the class instructions for the inquiry.",
         "supportAtHome": [
           "Ask what your child would like to make better in the world.",
           "Talk about an idea they are exploring and what they would like to find out."
@@ -3344,5 +3359,5 @@
       }
     }
   ],
-  "checksum": "sha256:df9c627888770c19d09e88bbaa95f3c480afed82724f5f20b1d6e4e5780ebe4c"
+  "checksum": "sha256:62e5fab0d9c9542ff309868c6fde955b747202c91d690e6283d3d048926b0e40"
 }

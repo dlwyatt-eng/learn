@@ -131,7 +131,7 @@ test('compact reminders use confirmed events and disappear after their dates', (
 test('November dates and inquiry resources render without promoting unconfirmed logistics to family pages',()=>{
   for(const route of ['home','families']){
     const html=render(route,'2026-11-09');
-    for(const text of ['Diwali','November 11','swimming','November 16–20']) assert.ok(html.includes(text),route+': '+text);
+    for(const text of ['Diwali','November 11','swimming','Week of November 23']) assert.ok(html.includes(text),route+': '+text);
     assert.match(html,/https:\/\/dlwyatt-eng.github.io\/teacher-hub\/activities\/rights-evidence-bridge.html/);
     assert.doesNotMatch(html,/class="class-schedule"|Nolan|Sarang|IEP|support room|password/);
     assert.doesNotMatch(html,/Technology bookings are not confirmed|12:45–1:45/);
@@ -153,11 +153,11 @@ test('November inquiry welcomes families with the visible big idea',()=>{
 });
 
 
-test('November 16 family overview drops past reminders while keeping plans tentative',()=>{
- const html=render('families','2026-11-16');
- assert.match(html,/finishing first-term work and SpacesEDU postings/);
- assert.match(html,/beginning fractions as the class is ready/);
- assert.match(html,/National Child Day/);
+test('November 23 family overview distinguishes plans from completed learning',()=>{
+ const html=render('families','2026-11-23');
+ assert.match(html,/finish fractions and other class work/);
+ assert.match(html,/prepare Bloxels presentations/);
+ assert.match(html,/two-country inquiry/);
  assert.doesNotMatch(html,/Friday November 13|School Diwali observance|Thu, November 12|Class swimming/);
  assert.doesNotMatch(html,/(?:finished|watched|completed) (?:the )?(?:Future Council|2040|documentary)|new homework deadline/i);
 });

@@ -6,9 +6,10 @@ test('confirmed invitation and current priorities preserve optional home practic
   assert.equal(manifest.classroomWelcome.spaces.status,'invited');
   assert.match(manifest.classroomWelcome.spaces.message,/invitations have been sent/);
   assert.match(manifest.classroomWelcome.spaces.message,/junk or spam/);
-  assert.match(manifest.classroomWelcome.later,/finishing first-term work/);
+  assert.match(manifest.classroomWelcome.next,/finish fractions and other class work/);
   assert.doesNotMatch(manifest.classroomWelcome.later,/Friday’s art/);
-  assert.match(JSON.stringify(manifest.homePractice),/not new assignments/);
+  assert.match(manifest.homePractice.policy,/no daily homework assignment/);
+  assert.match(manifest.homePractice.unfinished,/Finish only the small piece identified for you/);
 });
 test('family access notice remains visible after invitations are sent', () => {
   const source=readFileSync('app/classroom-portal.tsx','utf8');
