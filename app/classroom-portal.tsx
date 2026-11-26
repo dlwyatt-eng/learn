@@ -1,5 +1,6 @@
 "use client";
 
+import WinterReading from "./winter-reading";
 import { StudentLaunchpad, LearningTrails } from "./student-learning-refresh";
 import RightsStrand, { RightsEntry } from "./rights-strand";
 import HomeworkPage, { HomeworkDoorway } from "./homework-page";
@@ -353,6 +354,7 @@ function FamilyPage() {
       <div className="family-arrival-links"><Link href="/guide#contact">Contact Mr. Wyatt →</Link><Link href="/homework">Optional home practice →</Link></div>
     </section>
 
+    <WinterReading />
     <FamilyStart />
     <WeekReminders />
     {current.id === 'november-peace-rights-and-inquiry' && <section className="family-question-card"><div><small>CURIOUS ABOUT THE INQUIRY?</small><h2>From a question to an idea for change</h2><p>Groups explore two countries, test their ideas with evidence and explain what they would improve. Ask your child: “What surprised you, and what would you like to find out next?”</p><a href="https://dlwyatt-eng.github.io/teacher-hub/activities/better-world-journey.html">Explore the student inquiry journey →</a></div><p>This is a flexible classroom guide, not new homework. Students can talk, sketch, read together or use teacher-approved technology. No live SchoolAI Space is linked here.</p></section>}
