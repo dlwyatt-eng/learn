@@ -1,7 +1,7 @@
 {
   "schemaVersion": "classroom-os-public-window/v2",
-  "contentVersion": "2026-11-23-family-practice",
-  "sourceUpdatedAt": "2026-11-22",
+  "contentVersion": "2026-11-30-family-practice",
+  "sourceUpdatedAt": "2026-11-29",
   "window": {
     "id": "september-opening",
     "effectiveFrom": "2026-09-08",
@@ -1342,7 +1342,7 @@
     "email": "mailto:wyatt_daryl@surreyschools.ca"
   },
   "classroomWelcome": {
-    "updatedOn": "November 22, 2026",
+    "updatedOn": "November 29, 2026",
     "classLabel": "Division 8",
     "location": "Room 112 · Annex · Walnut Road Elementary",
     "title": "Welcome to our Division 8 community",
@@ -1350,8 +1350,8 @@
     "recapTitle": "What we’re working on",
     "recap": "Our learning includes Nevermoor, mathematical explanations, creative projects and thoughtful reflection. We will check where everyone stopped and continue from there.",
     "nextTitle": "Coming up",
-    "next": "Week of November 23: finish fractions and other class work, prepare Bloxels presentations and begin or continue the two-country inquiry.",
-    "later": "Follow the instructions for work your teacher has already identified. The optional home-practice menu offers fractions, reading and fairness choices without a hand-in deadline.",
+    "next": "Week of November 30: we plan to continue reading and storytelling, finish work already underway and make time for problem-solving. We’ll adjust the order as needed.",
+    "later": "For optional home practice, read or listen in any language, tell a tiny mystery, or talk about what makes a game fair. Follow your teacher’s instructions for any specific unfinished work.",
     "reminders": [
       {
         "title": "Volunteer and driver registration · each school year",
@@ -1681,16 +1681,16 @@
     "note": "These are our usual weekly routines. Check the Shape of the Day and your teacher’s instructions for changes."
   },
   "learningUpdates": {
-    "updatedOn": "November 22, 2026",
-    "title": "Finishing first-term work and looking ahead",
-    "summary": "This week, the plan is to finish fractions and other first-term work and SpacesEDU postings, prepare Bloxels presentations and begin or continue the two-country inquiry.",
+    "updatedOn": "November 29, 2026",
+    "title": "Reading, storytelling and problem-solving",
+    "summary": "This week, the plan is to continue reading and storytelling, make time for problem-solving and pick up class work where we left off.",
     "note": "Planned next steps, not a record of completed lessons.",
     "subjects": [
       {
         "subject": "Mathematics",
         "status": "Class focus",
         "focus": "Mixed numbers and improper fractions",
-        "detail": "Use equal-part models to show that mixed numbers and improper fractions can name the same amount. At school, finish the fractions work your teacher has identified."
+        "detail": "Use equal-part models to show that mixed numbers and improper fractions can name the same amount. Revisit these models when your teacher brings fractions back in class."
       },
       {
         "subject": "Language Arts",
@@ -1749,18 +1749,18 @@
     ]
   },
   "homePractice": {
-    "updatedOn": "November 22, 2026",
+    "updatedOn": "November 29, 2026",
     "policy": "There is no daily homework assignment. Choose a short optional activity that suits your family.",
-    "unfinished": "Use your planner or the instructions Mr. Wyatt gave you. Finish only the small piece identified for you. That might be part of your fractions work or a specific SpacesEDU post. If nothing was identified for home, there is nothing to catch up on from this menu.",
+    "unfinished": "Follow your planner or the instructions Mr. Wyatt gave you. Finish only the small piece identified for you to finish at home. If nothing was identified for home, there is nothing to catch up on from this menu.",
     "routine": "Read or listen for 10–15 minutes, then choose one short activity. Families wanting a longer routine can add a second choice, keeping the total around 30–40 minutes including reading, or less when needed. Spread choices across evenings or select a few for the weekend; do not save up a catch-up pile.",
     "stopRule": "Stop if the work is confusing, upsetting or taking much longer than expected. Let Mr. Wyatt know which part was difficult. Rest, play, family time and activities outside school matter too.",
     "access": "Use paper, drawings, spoken explanations or a language that helps you think. Every menu activity can be done without an online account. No purchase, AI tool or routine portfolio upload is required.",
     "week": {
-      "id": "2026-11-23",
-      "label": "Show a fraction, read for a clue or make a game fairer",
-      "from": "2026-11-23",
-      "through": "2026-11-29",
-      "connection": "This week’s optional choices connect to fractions, reading and fairness. At school, the plan is to finish fractions and other class work, prepare Bloxels presentations and begin or continue the two-country inquiry. Choose what helps, not the whole menu.",
+      "id": "2026-11-30",
+      "label": "Read for a clue, tell a mystery or make a game fairer",
+      "from": "2026-11-30",
+      "through": "2026-12-06",
+      "connection": "Choose a short activity if it fits your family. These options practise using clues to explain an idea, telling a story that makes sense, and thinking about how rules affect people. Nothing from this menu needs to be handed in.",
       "activities": [
         {
           "id": "math",
@@ -1812,7 +1812,7 @@
           "subject": "Language Arts",
           "title": "Tell a tiny mystery",
           "time": "10 minutes",
-          "context": "Connects to storytelling and reasoning in Werewolf",
+          "context": "Optional storytelling and reasoning practice",
           "example": "A library book disappears. A bookmark is on the sofa and a book-shaped lump is under a cushion. The reader finds it there.",
           "steps": [
             "Invent a missing-object mystery with a beginning, problem and ending.",
@@ -1945,7 +1945,7 @@
       ],
       "featuredIds": [
         "reading",
-        "fractions",
+        "story",
         "fairness"
       ]
     },
@@ -3359,5 +3359,5 @@
       }
     }
   ],
-  "checksum": "sha256:62e5fab0d9c9542ff309868c6fde955b747202c91d690e6283d3d048926b0e40"
+  "checksum": "sha256:87922a84a6dd6eb18d15dc9ccb6c4292c1619f35b2a06c13cb61252b837ab5e8"
 }
