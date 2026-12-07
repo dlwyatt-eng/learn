@@ -23,7 +23,7 @@ test('all ten subject cards render independently with their status and detail',(
   assert.ok(card.includes(item.focus));assert.ok(card.includes(item.status));assert.ok(card.includes(item.detail));
  }
  assert.equal(new Set([...section.matchAll(/<h3>(.*?)<\/h3>/g)].map(x=>x[1])).size,10);
- assert.match(section,/November 29, 2026/);
+ assert.match(section,/December 6, 2026/);
  assert.doesNotMatch(section,/Government, human rights, media, systems/);
  assert.match(html,/Ideas for the month/);
 });
@@ -31,7 +31,7 @@ test('current arrival routes do not present annual-plan activities as tasks or d
  for(const route of ['home','students','families','portfolio']){
   const html=render(route);
   assert.doesNotMatch(html,/team inquiry-question clinic|power-map feedback wall|power-in-the-room simulation|Juniper Park|HAPPENING NOW/);
-  assert.match(html,/November 29, 2026/);
+  assert.match(html,/December 6, 2026/);
   assert.match(html,/href="https:\/\/ca.spacesedu.com\//);
  }
  assert.match(render('students'),/Finish only the small piece identified for you/);

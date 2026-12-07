@@ -1,7 +1,7 @@
 {
   "schemaVersion": "classroom-os-public-window/v2",
-  "contentVersion": "2026-11-30-family-practice",
-  "sourceUpdatedAt": "2026-11-29",
+  "contentVersion": "2026-12-07-family-practice",
+  "sourceUpdatedAt": "2026-12-06",
   "window": {
     "id": "september-opening",
     "effectiveFrom": "2026-09-08",
@@ -1342,7 +1342,7 @@
     "email": "mailto:wyatt_daryl@surreyschools.ca"
   },
   "classroomWelcome": {
-    "updatedOn": "November 29, 2026",
+    "updatedOn": "December 6, 2026",
     "classLabel": "Division 8",
     "location": "Room 112 · Annex · Walnut Road Elementary",
     "title": "Welcome to our Division 8 community",
@@ -1350,8 +1350,8 @@
     "recapTitle": "What we’re working on",
     "recap": "Our learning includes Nevermoor, mathematical explanations, creative projects and thoughtful reflection. We will check where everyone stopped and continue from there.",
     "nextTitle": "Coming up",
-    "next": "Week of November 30: we plan to continue reading and storytelling, finish work already underway and make time for problem-solving. We’ll adjust the order as needed.",
-    "later": "For optional home practice, read or listen in any language, tell a tiny mystery, or talk about what makes a game fair. Follow your teacher’s instructions for any specific unfinished work.",
+    "next": "Week of December 7: we plan to connect ratios and fractions to percents, and use Future Council to help us ask questions for Social Studies inquiry.",
+    "later": "For optional home practice, read or listen in any language, show a fraction two ways, or talk about what makes a game fair. Follow your teacher’s instructions for any specific unfinished work.",
     "reminders": [
       {
         "title": "Volunteer and driver registration · each school year",
@@ -1681,16 +1681,16 @@
     "note": "These are our usual weekly routines. Check the Shape of the Day and your teacher’s instructions for changes."
   },
   "learningUpdates": {
-    "updatedOn": "November 29, 2026",
-    "title": "Reading, storytelling and problem-solving",
-    "summary": "This week, the plan is to continue reading and storytelling, make time for problem-solving and pick up class work where we left off.",
+    "updatedOn": "December 6, 2026",
+    "title": "Percents, reading and community questions",
+    "summary": "This week, we plan to begin percents, continue reading, and use Future Council to think about how young people can take part in community decisions.",
     "note": "Planned next steps, not a record of completed lessons.",
     "subjects": [
       {
         "subject": "Mathematics",
-        "status": "Class focus",
-        "focus": "Mixed numbers and improper fractions",
-        "detail": "Use equal-part models to show that mixed numbers and improper fractions can name the same amount. Revisit these models when your teacher brings fractions back in class."
+        "status": "Planned next steps",
+        "focus": "From ratios and fractions to percents",
+        "detail": "We plan to use a hundred grid to show that percent means out of 100 and connect it to familiar fractions and ratios."
       },
       {
         "subject": "Language Arts",
@@ -1749,18 +1749,18 @@
     ]
   },
   "homePractice": {
-    "updatedOn": "November 29, 2026",
+    "updatedOn": "December 6, 2026",
     "policy": "There is no daily homework assignment. Choose a short optional activity that suits your family.",
     "unfinished": "Follow your planner or the instructions Mr. Wyatt gave you. Finish only the small piece identified for you to finish at home. If nothing was identified for home, there is nothing to catch up on from this menu.",
     "routine": "Read or listen for 10–15 minutes, then choose one short activity. Families wanting a longer routine can add a second choice, keeping the total around 30–40 minutes including reading, or less when needed. Spread choices across evenings or select a few for the weekend; do not save up a catch-up pile.",
     "stopRule": "Stop if the work is confusing, upsetting or taking much longer than expected. Let Mr. Wyatt know which part was difficult. Rest, play, family time and activities outside school matter too.",
     "access": "Use paper, drawings, spoken explanations or a language that helps you think. Every menu activity can be done without an online account. No purchase, AI tool or routine portfolio upload is required.",
     "week": {
-      "id": "2026-11-30",
-      "label": "Read for a clue, tell a mystery or make a game fairer",
-      "from": "2026-11-30",
-      "through": "2026-12-06",
-      "connection": "Choose a short activity if it fits your family. These options practise using clues to explain an idea, telling a story that makes sense, and thinking about how rules affect people. Nothing from this menu needs to be handed in.",
+      "id": "2026-12-07",
+      "label": "Read, show a fraction or rethink a rule",
+      "from": "2026-12-07",
+      "through": "2026-12-13",
+      "connection": "If it fits your family, choose a short reading, maths or fairness activity. The fraction option uses familiar models as we get ready to work with percents. Nothing from this menu needs to be handed in.",
       "activities": [
         {
           "id": "math",
@@ -1944,8 +1944,8 @@
         }
       ],
       "featuredIds": [
+        "fractions",
         "reading",
-        "story",
         "fairness"
       ]
     },
@@ -3359,5 +3359,5 @@
       }
     }
   ],
-  "checksum": "sha256:87922a84a6dd6eb18d15dc9ccb6c4292c1619f35b2a06c13cb61252b837ab5e8"
+  "checksum": "sha256:1890a284e02e0f29e169308e40e0f2067ce70faa4d386f13afb71c9f7831b65c"
 }
