@@ -1,6 +1,7 @@
 "use client";
 
 import WinterReading from "./winter-reading";
+import WinterSpiritWeek from "./winter-spirit-week";
 import { StudentLaunchpad, LearningTrails } from "./student-learning-refresh";
 import RightsStrand, { RightsEntry } from "./rights-strand";
 import HomeworkPage, { HomeworkDoorway } from "./homework-page";
@@ -247,7 +248,7 @@ function HomePage() {
 }
 
 function StudentPage() {
-  if (today >= "2026-11-12") return <StudentLaunchpad spacesPending={spacesPending} spacesUrl={spacesUrl} unfinished={publicWindowManifest.homePractice.unfinished} updatedOn={learningUpdates.updatedOn}>
+  if (today >= "2026-11-12") return <StudentLaunchpad announcement={<WinterSpiritWeek today={today} />} spacesPending={spacesPending} spacesUrl={spacesUrl} unfinished={publicWindowManifest.homePractice.unfinished} updatedOn={learningUpdates.updatedOn}>
     <details className="launch-archive"><summary>Class routines and school dates</summary><ClassSchedule /><SchoolDates /></details>
   </StudentLaunchpad>;
   if (isMonthlyWindow) return <main className="content-page audience-page student-page">
@@ -354,6 +355,7 @@ function FamilyPage() {
       <div className="family-arrival-links"><Link href="/guide#contact">Contact Mr. Wyatt →</Link><Link href="/homework">Optional home practice →</Link></div>
     </section>
 
+    <WinterSpiritWeek today={today} />
     <WinterReading />
     <FamilyStart />
     <WeekReminders />
