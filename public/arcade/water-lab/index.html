@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What’s Still in the Water?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5eeea;color:#102f32;font:17px/1.46 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:clamp(14px,3vw,32px)}header{background:#123a3f;color:#f8fff1;border-bottom:7px solid #ffbc67;padding:clamp(19px,4vw,38px);border-radius:18px}h1{font-size:clamp(2rem,6vw,4.4rem);line-height:.96;margin:.18em 0 .32em;max-width:15ch;letter-spacing:-.045em}h2,h3{line-height:1.12}p{margin:.45rem 0 .8rem}.tag{font-size:.8rem;font-weight:850;text-transform:uppercase;letter-spacing:.14em}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}.panel{background:#fbfff9;border:2px solid #153e42;border-radius:14px;padding:clamp(13px,3vw,24px)}.panel h2{margin:.45rem 0}.stack{display:grid;gap:8px}.stack button{text-align:left}.row{display:flex;gap:9px;flex-wrap:wrap}button,select,textarea{color:#102f32;font:inherit}button,select{min-height:46px;border:2px solid #245354;border-radius:8px;padding:8px 13px;background:#fff;cursor:pointer;font-weight:720}button:hover{background:#fff0d5}button.primary{background:#143c3d;color:#fff}button.primary:hover{background:#245657}button[aria-pressed=true]{background:#ffda97;color:#123034}button:disabled{opacity:.6;cursor:not-allowed}:focus-visible{outline:3px solid #af480a;outline-offset:3px}header :focus-visible{outline-color:#ffcf79}label{display:block;font-weight:720;margin:.55rem 0 .2rem}textarea{width:100%;min-height:74px;padding:8px;border:2px solid #245354;border-radius:7px}.muted{font-size:.91rem}.reveal{border-left:6px solid #c05e22;background:#fff0d5;padding:11px;margin:.75rem 0}.bench{background:#dceee8;border:2px solid #1c5655;border-radius:10px;padding:16px;margin:12px 0}.jar{height:79px;display:grid;place-items:center;background:#bde2dc;border:3px solid #173f44;border-top-width:6px;border-radius:6px 6px 28px 28px;max-width:250px;font-weight:800;text-align:center;padding:7px}.jar.cloudy{background:repeating-linear-gradient(150deg,#dccba6,#dccba6 7px,#eee1bf 7px,#eee1bf 14px)}.jar.dry{background:#f2e5ca}.ledger li{margin:.35rem 0}.footer{margin-top:1.2rem}.steps{margin:.4rem 0;padding-left:1.3rem}.steps li{padding:3px}.now{font-weight:850}.controls{margin-top:1rem}[hidden]{display:none!important}@media(max-width:650px){.grid{grid-template-columns:1fr}.row button{flex:1 1 auto}main{padding:12px}header p{max-width:44ch}}
+ .tray-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:.55rem 0}.tray{min-width:0;border:2px solid #416869;background:#fffefa;border-radius:8px;padding:8px;overflow-wrap:anywhere;font-size:.93rem}.tray-bed{min-height:38px;border:1px solid #627d76;border-radius:6px 6px 13px 13px;background:#e7eee9;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:5px 0;padding:5px}.grain{width:16px;height:16px;border:2px solid #2c3f40}.grain.gravel{border-radius:65% 35% 50% 30%;background:#6c8081}.grain.sand{border:0;background:radial-gradient(circle,#7b4e23 1.9px,transparent 2px) 0 0/6px 6px}.grain.salt{background:white;transform:rotate(45deg);width:12px;height:12px;margin:2px}.blank{font-size:.89rem;margin:.7rem 0 0}
+</style></head><body><main><header><div class="tag">Science Arcade • Separation lab</div><h1>What’s Still in the Water?</h1><p>A sample can look clear and still surprise you. Run the tests yourself.</p></header>
+<div class="grid"><section class="panel" id="workspace" aria-labelledby="stage"></section><aside class="panel" aria-labelledby="desk"><h2 id="desk">Lab notebook</h2><div id="record"></div></aside></div>
+<p class="footer muted">This is a simplified model using known materials. A clear result does not show that water is pure or safe to drink. Never test unknown liquids by tasting or heating them. Nothing you enter is saved or sent.</p></main><script>
+/* MODEL */
+const cases=[
+{title:"Two things in the tank",sample:{water:1,gravel:0,sand:1,salt:1},question:"Does removing the visible sand remove everything mixed into the water?",challenge:"Leave the water out of the solid sample and recover sand and salt in separate containers."},
+{title:"Not all grains are alike",sample:{water:1,gravel:1,sand:1,salt:0},question:"Can one tool separate both sizes of solid from each other?",challenge:"Recover gravel and sand in separate containers, without mistaking either for dissolved material."},
+{title:"Looks clear from the start",sample:{water:1,gravel:0,sand:0,salt:1},question:"What would you see if this clear sample contained a dissolved solid?",challenge:"Use a test that can reveal the dissolved solid. Compare it with the clean water control."}
+];
+const tools={
+ sieve:{label:"Coarse sieve",hint:"Its wide holes catch gravel. Sand, water and dissolved salt pass through.",captures:["gravel"]},
+ filter:{label:"Fine filter",hint:"It catches sand and gravel. Water and dissolved salt pass through.",captures:["sand","gravel"]},
+ settle:{label:"Let settle, then pour",hint:"Solids settle; the model leaves some fine sand in the liquid. Any dissolved salt stays in the water.",captures:["gravel"]},
+ evaporate:{label:"Evaporate (model)",hint:"The water leaves as vapour. Whatever solid was there stays together in the tray.",captures:["gravel","sand","salt"]}
+};
+const visible=x=>x.sand?"Cloudy or sandy":x.gravel?"Clear liquid with visible gravel":"Looks clear";
+const parts=x=>["gravel","sand","salt"].filter(p=>x[p]>0);
+function apply(x,k){
+ if(!tools[k]||!x.water) return null;
+ const out={...x}, caught={water:0,gravel:0,sand:0,salt:0};
+ for(const p of tools[k].captures){caught[p]=out[p];out[p]=0}
+ if(k==="settle"){caught.sand=out.sand/2;out.sand-=caught.sand}
+ if(k==="evaporate")out.water=0;
+ return {out,caught};
+}
+function pass(c,results){
+ const solids=parts(c.sample);
+ return solids.every(p=>{
+  const jars=results.filter(q=>parts(q).includes(p));
+  return jars.length&&jars.every(q=>parts(q).length===1)&&Math.abs(jars.reduce((s,j)=>s+j[p],0)-c.sample[p])<0.001;
+ });
+}
+if(typeof module!=="undefined")module.exports={cases,tools,apply,pass,parts,visible};
+const work=document.querySelector('#workspace'), record=document.querySelector('#record');
+let idx=0,stage="predict",prediction="",evidence="",notes=[],liquid,solids=[],compare="",transfer="";
+const predictions=[
+ ["What I can see tells me what is mixed in.","Something I can’t see might still be mixed in.","I’m not sure yet. I need a comparison."],
+ ["One tool can separate gravel and sand.","Different sizes might need different tools.","I’m not sure yet. I need a comparison."],
+ ["Nothing will remain from this clear sample.","A solid might remain after the water leaves.","I’m not sure yet. I need a comparison."]
+];
+const claimText=[
+ "The filter caught sand, but its clear output still left crystals. The filter did not remove the dissolved solid.",
+ "A coarse sieve caught gravel. A finer filter then caught sand. The tools separated solids by size.",
+ "A residue appeared in this sample but not in the clean water control. Something remained when the water left."
+];
+const comparisonTasks=[
+ {intro:"Take equal portions from the same tank. Does a fine filter change what remains after evaporation?",
+  good:"Filter one portion. Leave the other unfiltered. Evaporate both.",
+  bad:"Filter and evaporate one portion. Evaporate a different liquid.",
+  feedback:"You changed the liquid and the treatment. Keep the starting mixture and amount the same, then change only filtering.",
+  summary:"Same tank and amount. Only filtering changes.", ledger:"Equal portions from one tank; filter one portion only."},
+ {intro:"Compare equal portions of the gravel-and-sand mixture. Which tool catches gravel without trapping the sand with it?",
+  good:"Use a coarse sieve on one portion and a fine filter on the other.",
+  bad:"Use a coarse sieve on the mixture and a fine filter on plain water.",
+  feedback:"If the samples differ, you can’t tell whether the tool or the starting materials changed the result. Try the same mixture and amount.",
+  summary:"Same mixture and amount. Only the tool changes.", ledger:"Equal portions of the same mixture; change only the tool."},
+ {intro:"Use one portion of the clear sample and an equal portion of known plain water. Does the clear sample leave a solid when water leaves?",
+  good:"Evaporate both equal portions in the model.",
+  bad:"Evaporate the clear sample. Leave the plain water as a liquid.",
+  feedback:"Both samples need the same treatment and starting amount. Only the sample’s contents should differ.",
+  summary:"Same amount and treatment. Only the starting contents change.", ledger:"Equal amounts reach the same endpoint; the starting contents differ."}
+];
+function comparisonResult(i,c){
+ if(i===0){
+  const raw=apply(c.sample,"evaporate"),filtered=apply(c.sample,"filter"),dry=apply(filtered.out,"evaporate");
+  return '<p>The filtered liquid '+visible(filtered.out).toLowerCase()+'. Compare the two trays after evaporation.</p><div class="tray-pair">'+tray("A · No filter",raw.caught)+tray("B · Fine filter first",dry.caught)+'</div><p class="blank"><b>Separate plain-water check:</b> No visible solid remained.</p>';
+ }
+ if(i===1){
+  const coarse=apply(c.sample,"sieve"),fine=apply(c.sample,"filter");
+  return '<p>Compare what each tool catches and what still passes through it.</p><div class="tray-pair">'+tray("A · Coarse sieve caught",coarse.caught)+tray("B · Fine filter caught",fine.caught)+'</div><p class="blank"><b>A liquid:</b> '+visible(coarse.out)+'. <b>B liquid:</b> '+visible(fine.out)+'.</p>';
+ }
+ const control=apply({water:1,gravel:0,sand:0,salt:0},"evaporate"),sample=apply(c.sample,"evaporate");
+ return '<p>Both portions looked clear before evaporation. Compare what remains at the same endpoint.</p><div class="tray-pair">'+tray("A · Known plain water",control.caught)+tray("B · Clear sample",sample.caught)+'</div><p class="blank">These are results for known materials in a model, not a drinking-water safety test.</p>';
+}
+const h=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const signed=x=>parts(x).map(p=>p==="salt"?"salt crystals":p).join(" + ")||"no visible solid";
+const tray=(label,contents)=>'<div class="tray"><b>'+h(label)+'</b><div class="tray-bed" aria-hidden="true">'+parts(contents).map(p=>'<span class="grain '+p+'"></span>').join("")+'</div><span>'+signed(contents)+'</span></div>';
+const start=i=>{idx=i;stage="predict";prediction="";evidence="";notes=[];liquid={...cases[i].sample};solids=[];compare="";transfer="";render(true)};
+function render(focus=false){
+ const c=cases[idx];
+ const title={predict:c.title,compare:"Run a fair comparison",build:"Design a separation",explain:"Make a claim",transfer:"Try a new sample",end:"Lab closed"}[stage];
+ let body='<div class="tag">Case '+(idx+1)+' of '+cases.length+'</div><h2 id="stage" tabindex="-1">'+title+'</h2>';
+ if(stage==="predict"){
+  body+='<div class="bench"><div class="jar '+(c.sample.sand?"cloudy":"")+'">'+visible(c.sample)+'</div></div><p><b>'+c.question+'</b></p><p>Choose a starting prediction. You can change your mind.</p><div class="stack"><button data-predict="visible">'+predictions[idx][0]+'</button><button data-predict="test">'+predictions[idx][1]+'</button><button data-predict="unsure">'+predictions[idx][2]+'</button></div>';
+ } else if(stage==="compare"){
+  const task=comparisonTasks[idx];
+  body+='<p>'+task.intro+'</p><div class="stack"><button data-compare="fair">'+task.good+'</button><button data-compare="unfair">'+task.bad+'</button></div>';
+  if(compare==="unfair")body+='<p role="status" class="reveal">'+task.feedback+'</p>';
+  if(compare==="fair")body+='<div role="status" class="reveal"><b>'+task.summary+'</b>'+comparisonResult(idx,c)+'</div><button class="primary" data-go="build">Take a fresh sample</button>';
+
+ } else if(stage==="build"){
+  body+='<p>'+c.challenge+'</p><div class="bench"><div class="jar '+(!liquid.water?"dry":liquid.sand?"cloudy":"")+'">'+(liquid.water?visible(liquid):"Water has evaporated")+'</div><p><b>Collected:</b> '+(solids.length?solids.length+' container'+(solids.length===1?'':'s'):"nothing yet")+'</p>'+(solids.length?'<div class="tray-pair">'+solids.map((s,i)=>tray("Container "+(i+1),s)).join("")+'</div>':'')+'</div>';
+  if(evidence)body+='<p role="status" class="reveal">'+evidence+'</p>';
+  if(liquid.water)body+='<div class="row">'+Object.entries(tools).map(([k,v])=>'<button title="'+v.hint+'" data-tool="'+k+'">'+v.label+'</button>').join("")+'</div><details><summary>Read the tool labels</summary><ul>'+Object.values(tools).map(v=>'<li><strong>'+v.label+'</strong>: '+v.hint+'</li>').join("")+'</ul></details>';
+  body+='<div class="row controls"><button data-reset-sample>Start over with a fresh sample</button><button class="primary" data-go="explain" '+(pass(c,solids)?"":"disabled")+'>Explain the evidence</button></div>';
+  if(!liquid.water&&!pass(c,solids))body+='<p>Some solids are still mixed in a tray. Try holding a different solid back before evaporating.</p>';
+ } else if(stage==="explain"){
+  body+='<p>What evidence would persuade someone who only looked at this tank?</p><div class="stack"><button data-claim="looks">The liquid looked clear, so there was nothing mixed in.</button><button data-claim="evidence">'+claimText[idx]+'</button></div>';
+  if(evidence)body+='<p role="status" class="reveal">'+evidence+'</p>';
+  if(evidence.startsWith("Yes"))body+='<button class="primary" data-go="transfer">Test a new claim</button>';
+ } else if(stage==="transfer"){
+  body+='<p>A different clear sample leaves <strong>no visible residue</strong> in this model. A visitor says that proves it is pure and safe. What do you say?</p><div class="stack"><button data-transfer="wrong">Yes, the tray proves it is safe.</button><button data-transfer="right">No visible residue is one result, not proof of what the sample is or whether it is safe.</button></div>';
+  if(transfer)body+='<p role="status" class="reveal">'+(transfer==="right"?"Exactly. State what you observed without claiming more than the test can show.":"That test only tells you what was visible in the tray. Try a claim that stays within the evidence.")+'</p>';
+  if(transfer==="right")body+='<button class="primary" data-go="end">Finish this investigation</button>';
+ } else {
+  body+='<p>You compared equal amounts, designed a separation and defended a claim with evidence.</p><p><b>Back in class:</b> What could you test with teacher-provided known materials? What would stay the same, what would change, and what result would change your mind?</p><div class="row">'+cases.map((c,i)=>'<button data-case="'+i+'">'+(i===idx?'Replay: ':'Try: ')+c.title+'</button>').join("")+'</div>';
+ }
+ work.innerHTML=body;
+ record.innerHTML='<ol class="steps">'+Object.entries({predict:"Predict",compare:"Compare",build:"Test and revise",explain:"Use evidence",transfer:"Try a new claim"}).map(([k,v])=>'<li'+(k===stage?' class="now" aria-current="step"':'')+'>'+v+'</li>').join("")+'</ol>'+(prediction?'<p class="muted"><b>Starting prediction:</b> '+h(predictions[idx][{visible:0,test:1,unsure:2}[prediction]])+'</p>':'')+(notes.length?'<ul class="ledger">'+notes.map(n=>'<li>'+h(n)+'</li>').join("")+'</ul>':'<p class="muted">Your test results will appear here.</p>');
+ if(focus)document.querySelector("#stage").focus();
+}
+work.addEventListener("click",e=>{
+ const b=e.target.closest("button"); if(!b||b.disabled)return; const d=b.dataset;
+ if(d.predict){prediction=d.predict;stage="compare";render(true)}
+ else if(d.compare){compare=d.compare;if(compare==="fair"&&!notes.length)notes.push(comparisonTasks[idx].ledger);render(false);work.querySelector('[role=status]').setAttribute("tabindex","-1");work.querySelector('[role=status]').focus()}
+ else if(d.go){stage=d.go;evidence="";render(true)}
+ else if(d.tool){
+  const r=apply(liquid,d.tool);if(!r)return;liquid=r.out;
+  if(parts(r.caught).length)solids.push(r.caught);
+  evidence=tools[d.tool].label+" → "+signed(r.caught)+(liquid.water?"; "+visible(liquid).toLowerCase()+".":".");
+  notes.push(evidence);render(false);work.querySelector('[role=status]').setAttribute("tabindex","-1");work.querySelector('[role=status]').focus();
+ }
+ else if(Object.hasOwn(d,"resetSample")){liquid={...cases[idx].sample};solids=[];notes.push("Fresh sample: trying a different sequence.");evidence="Previous trays set aside. Start with the same mixture.";render(true)}
+ else if(d.claim){evidence=d.claim==="evidence"?"Yes. Different results give you evidence about the materials and the tools.":"Clear is an observation. Use what the tools caught or left behind as evidence.";render(false);work.querySelector('[role=status]').setAttribute("tabindex","-1");work.querySelector('[role=status]').focus()}
+ else if(d.transfer){transfer=d.transfer;render(false);work.querySelector('[role=status]').setAttribute("tabindex","-1");work.querySelector('[role=status]').focus()}
+ else if(Object.hasOwn(d,"case"))start(Number(d.case))
+});
+liquid={...cases[0].sample};render();
+</script></body></html>
