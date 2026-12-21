@@ -35,7 +35,7 @@ test('current arrival routes do not present annual-plan activities as tasks or d
   assert.match(html,/href="https:\/\/ca.spacesedu.com\//);
  }
  assert.match(render('students'),/Finish only the small piece identified for you/);
- assert.match(render('families'),/For optional home practice, read or listen in any language/);
+ assert.match(render('families'),/The home-practice menu has optional reading, fractions and game ideas/);
 });
 
 test('public copy explains learning without update-process commentary',()=>{

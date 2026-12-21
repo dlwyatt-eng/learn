@@ -10,8 +10,8 @@ function render(date){
  return renderToStaticMarkup(React.createElement(load('app/homework-page.tsx').default));
 }
 test('dated practice becomes reusable rather than a new assignment',()=>{
- assert.match(render('2026-12-14'),/THIS WEEK’S OPTIONAL PRACTICE/);
- for(const date of ['2026-12-13','2026-12-19','2027-02-01']){const html=render(date);assert.match(html,/LATEST PUBLISHED PRACTICE/);assert.match(html,/not a new assignment for today/);assert.doesNotMatch(html,/THIS WEEK’S OPTIONAL PRACTICE/);}
+ for(const date of ['2026-12-21','2027-01-03']) assert.match(render(date),/THIS WEEK’S OPTIONAL PRACTICE/);
+ for(const date of ['2026-12-20','2027-01-04','2027-02-01']){const html=render(date);assert.match(html,/LATEST PUBLISHED PRACTICE/);assert.match(html,/not a new assignment for today/);assert.doesNotMatch(html,/THIS WEEK’S OPTIONAL PRACTICE/);}
 });
 test('actual tasks, answers, offline routes and private support render',()=>{
  const html=render('2026-12-14');
@@ -44,6 +44,6 @@ test('three featured choices come first and the full optional library remains',(
  assert.match(html,/If nothing was identified for home/);
  assert.doesNotMatch(featured,/Draw the same object twice/);
  assert.match(library,/Draw the same object twice/);
- for(const text of ['Draw the same object twice','Print featured choices','Include more practice choices in print','Choose something different whenever you like','ask Mr. Wyatt privately','December 14, 2026']) assert.ok(html.includes(text),text);
+ for(const text of ['Draw the same object twice','Print featured choices','Include more practice choices in print','Choose something different whenever you like','ask Mr. Wyatt privately','December 21, 2026']) assert.ok(html.includes(text),text);
  assert.doesNotMatch(html,/class="content-page homework-page include-library"/);
 });

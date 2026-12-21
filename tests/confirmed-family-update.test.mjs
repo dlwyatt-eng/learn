@@ -6,8 +6,8 @@ test('confirmed invitation and current priorities preserve optional home practic
   assert.equal(manifest.classroomWelcome.spaces.status,'invited');
   assert.match(manifest.classroomWelcome.spaces.message,/invitations have been sent/);
   assert.match(manifest.classroomWelcome.spaces.message,/junk or spam/);
-  assert.match(manifest.classroomWelcome.next,/may revisit equivalent fractions and percents/);
-  assert.match(manifest.classroomWelcome.later,/no new work to complete over winter break/);
+  assert.match(manifest.classroomWelcome.next,/Classes resume Monday, January 4/);
+  assert.match(manifest.classroomWelcome.later,/no new work assigned over winter break/);
   assert.match(manifest.homePractice.policy,/no daily homework assignment/);
   assert.match(manifest.homePractice.unfinished,/Finish only the small piece identified for you/);
 });
